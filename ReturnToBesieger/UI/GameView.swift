@@ -39,7 +39,6 @@ struct GameView: View {
             }
         }
         .onAppear {
-            physics.levelIndex = 4 - 2
             physics.loadNextLevel()
         }
     }
