@@ -109,4 +109,38 @@ let allLevels: [LevelSetup] = [
             )
         ]
     ),
+    .init(
+        name: "Dragons hurt everybody",
+        instructions: "A dragon can one-shot the king (wink wink wink)",
+        myKing: .init(isPlayerKing: true, position: .init(x: 300, y: 0), velocity: .zero),
+        budget: [
+            .init(
+                object: WallObstacle(
+                    kind: .stone,
+                    hitbox: .init(size: .init(width: 80, height: 100), center: .zero, angle: .zero),
+                    velocity: .zero,
+                    moveable: true
+                ),
+                count: 1
+            ),
+            .init(
+                object: WallObstacle(
+                    kind: .metal,
+                    hitbox: .init(size: .init(width: 80, height: 100), center: .zero, angle: .zero),
+                    velocity: .zero,
+                    moveable: true
+                ),
+                count: 2
+            )
+        ],
+        enemyKing: .init(isPlayerKing: false, position: .init(x: -300, y: 0), velocity: .zero),
+        enemyStructure: [
+            ProjectileFactory(
+                kind: .dragon,
+                position: .init(x: -100, y: 0),
+                velocity: .zero
+            ),
+            WallObstacle(kind: .metal, hitbox: .init(size: .init(width: 200, height: 80), center: .init(x: -300, y: 200), angle: .degrees(-45)), velocity: .zero)
+        ]
+    ),
 ]

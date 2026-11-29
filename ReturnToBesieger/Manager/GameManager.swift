@@ -16,7 +16,7 @@ class GameManager: PhysicsManager, PhysicsManagerDelegate {
     /// A backup of the objects, used to restore the positions of everything upon reset
     @ObservationIgnored var objectsBackup: [any PhysicsObject] = []
     /// The current level setup, if any
-    var level: LevelSetup?
+    private(set) var level: LevelSetup?
     /// The index of the level that the user is currently at
     var levelIndex: Int = -1
     /// The current phase within the level
@@ -168,7 +168,7 @@ extension GameManager {
         // if this is during placement and its in the tray, delete it
         if levelPhase == .placeWalls, let budgetIndex = level?.budget.firstIndex(where: { object.isReposition($0.object) }) {
             // refund the budget item
-            level?.budget[budgetIndex].count += 1
+            currentBudget[budgetIndex].count += 1
         }
 
         // remove the object
