@@ -118,8 +118,8 @@ struct WallObstacle: PhysicsObject, KillableObject {
         if !moveable { return 1_000_000 }
         return switch kind {
         case .wood: 0.8
-        case .stone: 1.2
-        case .metal: 5.0
+        case .stone: 2.0
+        case .metal: 8.0
         case .magical: 1_000_000
         }
     }
@@ -127,10 +127,10 @@ struct WallObstacle: PhysicsObject, KillableObject {
 
     var totalHealth: Int {
         switch kind {
-        case .wood: 1_000
-        case .stone: 1_000
-        case .metal: 1_000
-        case .magical: 1_000_000
+        case .wood: 5_000_000
+        case .stone: 10_000_000
+        case .metal: 50_000_000
+        case .magical: .max
         }
     }
     var currentHealth: Int
@@ -178,8 +178,14 @@ struct ProjectileFactory: PhysicsObject, KillableObject {
     }
     var mass: CGFloat { density * hitbox.size.width*hitbox.size.height }
 
-    let totalHealth: Int = 500
-    var currentHealth: Int = 500
+    var totalHealth: Int {
+        switch kind {
+        case .slinger: 5_000_000
+        case .cannon: 5_000_000
+        case .dragon: 20_000_000
+        }
+    }
+    var currentHealth: Int
 
     init(kind: FactoryKind, position: CGPoint, fixedAngle: Angle? = nil, velocity: CGPoint) {
         self.kind = kind
@@ -192,6 +198,9 @@ struct ProjectileFactory: PhysicsObject, KillableObject {
         case .dragon: 8.0
         }
         self.lastFire = .distantPast
+        self.currentHealth = 0
+
+        self.currentHealth = totalHealth
     }
 
     func createProjectile() -> BallProjectile {
@@ -243,11 +252,11 @@ struct King: PhysicsObject, KillableObject {
         self.velocity = velocity
 
         if isPlayerKing {
-            totalHealth = 200
-            currentHealth = 200
+            totalHealth = 5_000_000
+            currentHealth = 5_000_000
         } else {
-            totalHealth = 100
-            currentHealth = 100
+            totalHealth = 3_000_000
+            currentHealth = 3_000_000
         }
     }
 

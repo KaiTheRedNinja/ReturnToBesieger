@@ -99,7 +99,7 @@ struct PhysicsManualMoveTarget<Content: View>: View {
                     manager.changeObjectProperties(
                         object.id,
                         center: isValidPosition(newCenter) ? newCenter : nil,
-                        velocity: throwVelocity,
+                        velocity: .zero, // throwVelocity
                         isRelease: true
                     )
                 }

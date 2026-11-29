@@ -135,12 +135,14 @@ class PhysicsManager {
             // update their health
             if var object1Killable = object1Copy as? any KillableObject {
                 let deltaV = (object1Final - object1.velocity).magnitude
-                object1Killable.currentHealth -= Int(deltaV)
+                let momentumChange = deltaV * object1.mass
+                object1Killable.currentHealth -= Int(momentumChange)
                 object1Copy = object1Killable
             }
             if var object2Killable = object2Copy as? any KillableObject {
                 let deltaV = (object2Final - object2.velocity).magnitude
-                object2Killable.currentHealth -= Int(deltaV)
+                let momentumChange = deltaV * object2.mass
+                object2Killable.currentHealth -= Int(momentumChange)
                 object2Copy = object2Killable
             }
 
