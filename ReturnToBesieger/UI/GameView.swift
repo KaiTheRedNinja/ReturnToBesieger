@@ -15,6 +15,10 @@ struct GameView: View {
 
     @State var gameClock = Timer.publish(every: 1/60, on: .main, in: .common).autoconnect()
 
+    var isLastLevel: Bool {
+        physics.levelIndex + 1 >= allLevels.count
+    }
+
     var body: some View {
         HStack(spacing: 0) {
             simulationView
@@ -51,6 +55,11 @@ struct GameView: View {
                 Text("You have successfully driven away the enemy King")
                     .font(.system(size: 20))
 
+                if isLastLevel {
+                    Text("This is the last level. Thank you for playing!")
+                        .font(.system(size: 20))
+                }
+
                 Spacer()
                     .frame(height: 100)
 
@@ -61,13 +70,24 @@ struct GameView: View {
                         Text("Restart Level")
                             .padding(50)
                     }
-                    Button {
-                        physics.loadNextLevel()
-                    } label: {
-                        Text("Next level")
-                            .padding(50)
+                    if !isLastLevel {
+                        Button {
+                            physics.loadNextLevel()
+                        } label: {
+                            Text("Next level")
+                                .padding(50)
+                        }
+                        .buttonStyle(.borderedProminent)
+                    } else {
+                        Button {
+                            physics.levelIndex = -1
+                            physics.loadNextLevel()
+                        } label: {
+                            Text("Return to first level")
+                                .padding(50)
+                        }
+                        .buttonStyle(.borderedProminent)
                     }
-                    .buttonStyle(.borderedProminent)
                 }
             }
             .padding(100)
@@ -94,6 +114,12 @@ struct GameView: View {
                     Text(level.instructions)
                         .font(.system(size: 20))
 
+                    if isLastLevel {
+                        Text("This is the last level in the game")
+                            .font(.system(size: 20))
+                            .italic()
+                    }
+
                     Spacer()
                         .frame(height: 100)
 
@@ -105,11 +131,21 @@ struct GameView: View {
                                 .padding(50)
                         }
                         .buttonStyle(.borderedProminent)
-                        Button {
-                            physics.loadNextLevel()
-                        } label: {
-                            Text("Skip level")
-                                .padding(50)
+                        if !isLastLevel {
+                            Button {
+                                physics.loadNextLevel()
+                            } label: {
+                                Text("Next level")
+                                    .padding(50)
+                            }
+                        } else {
+                            Button {
+                                physics.levelIndex = -1
+                                physics.loadNextLevel()
+                            } label: {
+                                Text("Return to first level")
+                                    .padding(50)
+                            }
                         }
                     }
                 }

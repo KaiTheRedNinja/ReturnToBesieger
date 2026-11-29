@@ -58,8 +58,8 @@ class GameManager: PhysicsManager, PhysicsManagerDelegate {
 
         // if no projectile factories are left alive, the user wins
         if !objects.contains(where: { ($0 as? ProjectileFactory)?.isAlive == true }) {
-            levelPhase = .win
             endSimulation()
+            levelPhase = .win
         }
     }
 

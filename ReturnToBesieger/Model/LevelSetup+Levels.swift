@@ -61,7 +61,7 @@ let allLevels: [LevelSetup] = [
             ),
             WallObstacle(
                 kind: .stone,
-                hitbox: .init(size: .init(width: 80, height: 200), center: .init(x: -100, y: 0), angle: .zero),
+                hitbox: .init(size: .init(width: 80, height: 150), center: .init(x: -100, y: 0), angle: .zero),
                 velocity: .zero
             )
         ]
