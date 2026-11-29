@@ -55,6 +55,12 @@ class GameManager: PhysicsManager, PhysicsManagerDelegate {
         objects += newObjects
 
         super.update(dt: dt * timeRate)
+
+        // if no projectile factories are left alive, the user wins
+        if !objects.contains(where: { ($0 as? ProjectileFactory)?.isAlive == true }) {
+            levelPhase = .win
+            endSimulation()
+        }
     }
 
     func startSimulation(timeRate: CGFloat = 1) {
@@ -79,11 +85,19 @@ class GameManager: PhysicsManager, PhysicsManagerDelegate {
         timeRate = 1
     }
 
+    func resetTotally() {
+        endSimulation()
+        if let level {
+            load(level: level)
+        }
+    }
+
     func load(level: LevelSetup) {
         endSimulation()
         self.level = level
         self.objects = []
         self.objectsBackup = []
+        self.timeRate = 1
         delegate = self
 
         // load all of the objects in

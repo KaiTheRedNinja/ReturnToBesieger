@@ -46,6 +46,9 @@ protocol KillableObject: PhysicsObject {
     var totalHealth: Int { get }
     var currentHealth: Int { get set }
 }
+extension KillableObject {
+    var isAlive: Bool { currentHealth > 0 }
+}
 
 struct Ball: PhysicsObject {
     var id: UUID = .init()
@@ -127,9 +130,9 @@ struct WallObstacle: PhysicsObject, KillableObject {
 
     var totalHealth: Int {
         switch kind {
-        case .wood: 5_000_000
-        case .stone: 10_000_000
-        case .metal: 50_000_000
+        case .wood: 10_000_000
+        case .stone: 20_000_000
+        case .metal: 80_000_000
         case .magical: .max
         }
     }
@@ -180,9 +183,9 @@ struct ProjectileFactory: PhysicsObject, KillableObject {
 
     var totalHealth: Int {
         switch kind {
-        case .slinger: 5_000_000
+        case .slinger: 2_000_000
         case .cannon: 5_000_000
-        case .dragon: 20_000_000
+        case .dragon: 10_000_000
         }
     }
     var currentHealth: Int

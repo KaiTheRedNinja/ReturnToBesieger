@@ -25,8 +25,101 @@ struct GameView: View {
                 .frame(width: 200)
         }
         .foregroundStyle(.black)
+        .overlay {
+            switch physics.levelPhase {
+            case .placeWalls, .playing, .paused: EmptyView()
+            case .win:
+                winView
+            case .lose:
+                loseView
+            }
+        }
         .onAppear {
             physics.loadNextLevel()
+        }
+    }
+
+    var winView: some View {
+        ZStack {
+            Color.black
+                .opacity(0.5)
+
+            VStack(spacing: 20) {
+                Text("The Castle Stands!!")
+                    .font(.system(size: 80))
+                    .foregroundStyle(.green)
+                Text("You have successfully driven away the enemy King")
+                    .font(.system(size: 20))
+
+                Spacer()
+                    .frame(height: 100)
+
+                HStack(spacing: 50) {
+                    Button {
+                        physics.resetTotally()
+                    } label: {
+                        Text("Restart Level")
+                            .padding(50)
+                    }
+                    Button {
+                        physics.loadNextLevel()
+                    } label: {
+                        Text("Next level")
+                            .padding(50)
+                    }
+                    .buttonStyle(.borderedProminent)
+                }
+            }
+            .padding(100)
+            .background {
+                RoundedRectangle(cornerRadius: 50)
+                    .fill(.background)
+                    .stroke(.green, lineWidth: 10)
+            }
+        }
+    }
+
+    var loseView: some View {
+        ZStack {
+            Color.black
+                .opacity(0.5)
+
+            if let level = physics.level {
+                VStack(spacing: 20) {
+                    Text("The Castle has Fallen")
+                        .font(.system(size: 80))
+                        .foregroundStyle(.red)
+                    Text(level.name)
+                        .font(.system(size: 50))
+                    Text(level.instructions)
+                        .font(.system(size: 20))
+
+                    Spacer()
+                        .frame(height: 100)
+
+                    HStack(spacing: 50) {
+                        Button {
+                            physics.resetTotally()
+                        } label: {
+                            Text("Try again?")
+                                .padding(50)
+                        }
+                        .buttonStyle(.borderedProminent)
+                        Button {
+                            physics.loadNextLevel()
+                        } label: {
+                            Text("Skip level")
+                                .padding(50)
+                        }
+                    }
+                }
+                .padding(100)
+                .background {
+                    RoundedRectangle(cornerRadius: 50)
+                        .fill(.background)
+                        .stroke(.red, lineWidth: 10)
+                }
+            }
         }
     }
 
@@ -118,7 +211,11 @@ drag back here to delete
                     }
 
                     Button {
-                        physics.timeRate *= 2
+                        if physics.timeRate == 1 {
+                            physics.timeRate = 2
+                        } else {
+                            physics.timeRate = 1
+                        }
                     } label: {
                         GroupBox {
                             if physics.timeRate == 1 {

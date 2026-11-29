@@ -20,7 +20,7 @@ let allLevels: [LevelSetup] = [
                     velocity: .zero,
                     moveable: true
                 ),
-                count: 2
+                count: 1
             )
         ],
         enemyKing: .init(isPlayerKing: false, position: .init(x: -300, y: 0), velocity: .zero),
