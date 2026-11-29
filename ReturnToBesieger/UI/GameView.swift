@@ -26,62 +26,8 @@ struct GameView: View {
         }
         .foregroundStyle(.black)
         .onAppear {
-            loadLevel()
+            physics.loadNextLevel()
         }
-    }
-
-    func loadLevel() {
-        physics.load(
-            level: .init(
-                name: "Testing",
-                myKing: .init(isPlayerKing: true, position: .init(x: 300, y: 0), velocity: .zero),
-                budget: [
-                    .init(
-                        object: WallObstacle(
-                            kind: .wood,
-                            hitbox: .init(size: .init(width: 80, height: 100), center: .zero, angle: .zero),
-                            velocity: .zero,
-                            moveable: true
-                        ),
-                        count: 1
-                    ),
-                    .init(
-                        object: WallObstacle(
-                            kind: .stone,
-                            hitbox: .init(size: .init(width: 80, height: 100), center: .zero, angle: .zero),
-                            velocity: .zero,
-                            moveable: true
-                        ),
-                        count: 1
-                    ),
-                    .init(
-                        object: WallObstacle(
-                            kind: .metal,
-                            hitbox: .init(size: .init(width: 80, height: 100), center: .zero, angle: .zero),
-                            velocity: .zero,
-                            moveable: true
-                        ),
-                        count: 1
-                    ),
-                    .init(
-                        object: WallObstacle(
-                            kind: .stone,
-                            hitbox: .init(size: .init(width: 80, height: 100), center: .zero, angle: .zero),
-                            velocity: .zero,
-                            moveable: true,
-                            oneWay: true
-                        ),
-                        count: 1
-                    ),
-                ],
-                enemyKing: .init(isPlayerKing: false, position: .init(x: -300, y: 0), velocity: .zero),
-                enemyStructure: [
-                    ProjectileFactory(kind: .slinger, position: .init(x: -300, y: 200), fixedAngle: .zero, velocity: .zero),
-                    ProjectileFactory(kind: .cannon, position: .init(x: -300, y: 400), fixedAngle: .zero, velocity: .zero),
-                    ProjectileFactory(kind: .dragon, position: .init(x: -300, y: -200), fixedAngle: .zero, velocity: .zero)
-                ]
-            )
-        )
     }
 
     var simulationView: some View {
@@ -92,6 +38,18 @@ struct GameView: View {
             }
             ForEach(physics.objects, id: \.id) { object in
                 PhysicsObjectView(object: object, manager: physics)
+            }
+        }
+        .overlay(alignment: .top) {
+            if let level = physics.level {
+                VStack(spacing: 20) {
+                    Text(level.name)
+                        .font(.largeTitle)
+
+                    Text(level.instructions)
+                        .font(.title3)
+                }
+                .padding(50)
             }
         }
         .onReceive(gameClock) { _ in
@@ -117,8 +75,14 @@ struct GameView: View {
         ZStack {
             Color(white: 0.7)
             VStack(spacing: 30) {
-                Text("Click to add, drag back here to delete")
-                    .multilineTextAlignment(.center)
+                Text("""
+Click/drag to add,
+drag to move,
+scroll to rotate,
+drag back here to delete
+"""
+                )
+                .multilineTextAlignment(.center)
 
                 if let budget = physics.level?.budget {
                     ForEach(budget.enumerated(), id: \.offset) { (index, budgetItem) in

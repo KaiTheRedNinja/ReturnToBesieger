@@ -17,10 +17,17 @@ class GameManager: PhysicsManager, PhysicsManagerDelegate {
     @ObservationIgnored var objectsBackup: [any PhysicsObject] = []
     /// The current level setup, if any
     var level: LevelSetup?
+    /// The index of the level that the user is currently at
+    var levelIndex: Int = -1
     /// The current phase within the level
     var levelPhase: LevelPhase = .placeWalls
     /// The current budget
     var currentBudget: [BudgetItem] = []
+
+    func loadNextLevel() {
+        levelIndex += 1
+        load(level: allLevels[levelIndex])
+    }
 
     override func update(dt: TimeInterval) {
         guard physicsEnabled else { return }

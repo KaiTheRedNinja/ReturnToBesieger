@@ -9,6 +9,7 @@ import Foundation
 
 struct LevelSetup {
     var name: String
+    var instructions: String = ""
 
     /// The structure representing your king
     var myKing: King
