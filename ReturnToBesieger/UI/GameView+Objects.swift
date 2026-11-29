@@ -149,9 +149,15 @@ struct KingView: View {
                     .fill(.purple)
             }
         }
-        .overlay {
-            Text("\(king.currentHealth)")
-                .foregroundStyle(.black)
+        .overlay(alignment: .top) {
+            let healthPercent = max(0, CGFloat(king.currentHealth) / CGFloat(king.totalHealth))
+            ZStack(alignment: .leading) {
+                Color.white
+                Color.blue
+                    .frame(width: king.hitbox.radius * 2 * healthPercent)
+            }
+            .frame(height: 10)
+            .offset(y: -king.hitbox.radius)
         }
         .frame(width: king.hitbox.radius*2, height: king.hitbox.radius*2)
     }
