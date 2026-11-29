@@ -31,7 +31,8 @@ class GameManager: PhysicsManager, PhysicsManagerDelegate {
         var newObjects: [any PhysicsObject] = []
         for (index, object) in objects.enumerated() {
             guard var factory = object as? ProjectileFactory,
-                  now.timeIntervalSince(factory.lastFire) > factory.fireInterval
+                  now.timeIntervalSince(factory.lastFire) * timeRate > factory.fireInterval,
+                  factory.currentHealth > 0 // must be alive
             else { continue }
             // face to king
             if let king, factory.rotateToFaceEnemyKing {
@@ -108,6 +109,11 @@ extension GameManager {
         if object1 is WallObstacle, object2 is WallObstacle {
             return false
         }
+        // dead things dont interact
+        if  (object1 as? any KillableObject)?.currentHealth ?? 1 <= 0 ||
+            (object2 as? any KillableObject)?.currentHealth ?? 1 <= 0 {
+            return false
+        }
 
         guard let (wall, ball) = (object1, object2) as? (WallObstacle, BallProjectile)
                               ?? (object2, object1) as? (WallObstacle, BallProjectile),
@@ -150,11 +156,12 @@ extension GameManager {
 
     func objectDidDie(object: any KillableObject) {
         print("OBJECT DIED: \(object)")
-        if object is King {
-            endSimulation()
+        guard let king = object as? King else { return }
+        endSimulation()
+        if king.isPlayerKing {
+            levelPhase = .lose
         } else {
-            // remove the object
-            objects.removeAll(where: { $0.id == object.id })
+            levelPhase = .win
         }
     }
 

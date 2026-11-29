@@ -28,27 +28,6 @@ struct GameView: View {
         .onAppear {
             loadLevel()
         }
-        .toolbar {
-            if physics.physicsEnabled {
-                Button {
-                    physics.endSimulation()
-                } label: {
-                    Image(systemName: "pause")
-                }
-            } else {
-                Button {
-                    physics.startSimulation()
-                } label: {
-                    Image(systemName: "play")
-                }
-            }
-
-            Button {
-                physics.resetToBackup()
-            } label: {
-                Image(systemName: "arrow.clockwise")
-            }
-        }
     }
 
     func loadLevel() {
@@ -148,6 +127,61 @@ struct GameView: View {
                 }
 
                 Spacer()
+
+                HStack {
+                    if physics.physicsEnabled {
+                        Button {
+                            physics.endSimulation()
+                        } label: {
+                            GroupBox {
+                                Image(systemName: "pause")
+                                    .padding()
+                            }
+                            .frame(width: 50, height: 50)
+                            .backgroundStyle(Color.accentColor)
+                        }
+                    } else {
+                        Button {
+                            physics.startSimulation()
+                        } label: {
+                            GroupBox {
+                                Image(systemName: "play")
+                                    .padding()
+                            }
+                            .frame(width: 50, height: 50)
+                            .backgroundStyle(Color.accentColor)
+                        }
+                    }
+
+                    Button {
+                        physics.timeRate *= 2
+                    } label: {
+                        GroupBox {
+                            if physics.timeRate == 1 {
+                                Image(systemName: "chevron.forward.2").padding()
+                            } else {
+                                Text("\(Int(physics.timeRate))x")
+                            }
+                        }
+                        .frame(width: 50, height: 50)
+                        .backgroundStyle(.background)
+                    }
+
+                    Button {
+                        physics.resetToBackup()
+                    } label: {
+                        GroupBox {
+                            Image(systemName: "arrow.clockwise").padding()
+                        }
+                        .frame(width: 50, height: 50)
+                        .backgroundStyle(.background)
+                    }
+                }
+                .foregroundStyle(Color.black)
+                .buttonStyle(.plain)
+                .background {
+                    Color.white
+                }
             }
             .padding(.all, 40)
         }

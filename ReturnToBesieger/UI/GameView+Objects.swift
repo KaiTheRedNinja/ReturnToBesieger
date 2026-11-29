@@ -109,6 +109,8 @@ struct WallObstacleView: View {
             return !manager.candidateOverlapsOthers(mutableObstacle)
         }
         .border(.red, width: wallObstacle.moveable ? 0 : 5)
+        .opacity(wallObstacle.currentHealth > 0 ? 1 : 0.3)
+        .grayscale(wallObstacle.currentHealth > 0 ? 0 : 1.0)
         .frame(width: wallObstacle.hitbox.size.width, height: wallObstacle.hitbox.size.height)
         .overlay {
             let healthPercent = max(0, CGFloat(wallObstacle.currentHealth) / CGFloat(wallObstacle.totalHealth))
@@ -184,6 +186,8 @@ struct ProjectileFactoryView: View {
             }
         }
         .frame(width: factory.hitbox.size.width, height: factory.hitbox.size.height)
+        .opacity(factory.currentHealth > 0 ? 1 : 0.3)
+        .grayscale(factory.currentHealth > 0 ? 0 : 1.0)
         .overlay {
             let healthPercent = max(0, CGFloat(factory.currentHealth) / CGFloat(factory.totalHealth))
             let healthPercentLost = min(1, 1 - healthPercent)
