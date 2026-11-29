@@ -188,11 +188,11 @@ extension GameManager {
 
     /// Adds an instance of the object
     func addInstance(budgetIndex: Int, location: CGPoint = .zero) {
-        guard !physicsEnabled, let level, level.budget[budgetIndex].count > 0 else { return }
-        var newObject = level.budget[budgetIndex].object
+        guard !physicsEnabled, currentBudget[budgetIndex].count > 0 else { return }
+        var newObject = currentBudget[budgetIndex].object
         newObject.id = UUID()
         newObject.updateCenter(to: location)
         objects.append(newObject)
-        self.level?.budget[budgetIndex].count -= 1
+        self.currentBudget[budgetIndex].count -= 1
     }
 }

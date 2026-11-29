@@ -175,17 +175,35 @@ struct ProjectileFactoryView: View {
                 Rectangle()
                     .fill(Color.brown)
                     .stroke(Color.black, lineWidth: 2)
+                    .overlay {
+                        Text("🏹").font(.system(size: 50))
+                            .rotationEffect(.degrees(45))
+                    }
             case .cannon:
                 Rectangle()
                     .fill(Color(white: 0.4))
                     .stroke(Color.black, lineWidth: 2)
+                    .overlay {
+                        Text("💣").font(.system(size: 50))
+                    }
             case .dragon:
                 Rectangle()
                     .fill(Color.red)
                     .stroke(Color.black, lineWidth: 2)
+                    .overlay {
+                        Text("🐉").font(.system(size: 50))
+                            .scaleEffect(x: -1)
+                    }
             }
         }
         .frame(width: factory.hitbox.size.width, height: factory.hitbox.size.height)
+        .overlay(alignment: .trailing) {
+            Image(systemName: "chevron.right")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 30, height: 30)
+                .offset(x: 40)
+        }
         .opacity(factory.currentHealth > 0 ? 1 : 0.3)
         .grayscale(factory.currentHealth > 0 ? 0 : 1.0)
         .overlay {

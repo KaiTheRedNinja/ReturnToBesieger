@@ -66,4 +66,47 @@ let allLevels: [LevelSetup] = [
             )
         ]
     ),
+    .init(
+        name: "The Big Guns",
+        instructions: "Cannons are much stronger - but you too have stronger walls!",
+        myKing: .init(isPlayerKing: true, position: .init(x: 300, y: 0), velocity: .zero),
+        budget: [
+            .init(
+                object: WallObstacle(
+                    kind: .wood,
+                    hitbox: .init(size: .init(width: 80, height: 100), center: .zero, angle: .zero),
+                    velocity: .zero,
+                    moveable: true
+                ),
+                count: 2
+            ),
+            .init(
+                object: WallObstacle(
+                    kind: .stone,
+                    hitbox: .init(size: .init(width: 80, height: 100), center: .zero, angle: .zero),
+                    velocity: .zero,
+                    moveable: true
+                ),
+                count: 1
+            )
+        ],
+        enemyKing: .init(isPlayerKing: false, position: .init(x: -300, y: 0), velocity: .zero),
+        enemyStructure: [
+            ProjectileFactory(
+                kind: .cannon,
+                position: .init(x: -100, y: 300),
+                velocity: .zero
+            ),
+            ProjectileFactory(
+                kind: .slinger,
+                position: .init(x: -300, y: -200),
+                velocity: .zero
+            ),
+            WallObstacle(
+                kind: .stone,
+                hitbox: .init(size: .init(width: 80, height: 100), center: .init(x: -200, y: 100), angle: .degrees(-45)),
+                velocity: .zero
+            )
+        ]
+    ),
 ]

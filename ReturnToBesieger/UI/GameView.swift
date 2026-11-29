@@ -39,6 +39,7 @@ struct GameView: View {
             }
         }
         .onAppear {
+            physics.levelIndex = 3 - 2
             physics.loadNextLevel()
         }
     }
@@ -213,10 +214,8 @@ drag back here to delete
                 )
                 .multilineTextAlignment(.center)
 
-                if let budget = physics.level?.budget {
-                    ForEach(budget.enumerated(), id: \.offset) { (index, budgetItem) in
-                        BudgetItemView(budgetItem: budgetItem, index: index, manager: physics)
-                    }
+                ForEach(physics.currentBudget.enumerated(), id: \.offset) { (index, budgetItem) in
+                    BudgetItemView(budgetItem: budgetItem, index: index, manager: physics)
                 }
 
                 Spacer()
